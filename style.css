@@ -1613,3 +1613,78 @@ nav .nav-link:hover, nav .nav-link.active {
 @media(prefers-reduced-motion:reduce) {
     .premium-photo-frame,.premium-button,.premium-social-links a { transition:none !important; }
 }
+
+
+/* =========================================================
+   RESPONSIVE BLUE POLISH — phone, tablet, laptop, desktop
+========================================================= */
+*,*::before,*::after { box-sizing:border-box; }
+html { width:100%; max-width:100%; overflow-x:clip; }
+body { width:100%; max-width:100%; overflow-x:clip; }
+img,video,iframe,svg { max-width:100%; }
+img { height:auto; }
+main,section,header,footer { min-width:0; }
+.premium-home-main { width:min(calc(100% - 3rem),76rem); margin-inline:auto; padding-top:8.5rem; }
+.premium-hero { width:100%; min-width:0; min-height:clamp(620px,calc(100svh - 10rem),790px); }
+.premium-hero-copy,.premium-hero-visual { min-width:0; }
+.premium-photo-frame { width:min(100%,390px); }
+.premium-photo-frame img { display:block;width:100%;height:clamp(340px,42vw,470px);object-fit:cover;object-position:center 28%; }
+.premium-title { overflow-wrap:anywhere; }
+.premium-description,.premium-role { overflow-wrap:break-word; }
+.premium-social-links { row-gap:.8rem; }
+.premium-scroll-cue { bottom:1.35rem; }
+@media(min-width:1440px) {
+  .premium-home-main { width:min(calc(100% - 5rem),82rem); }
+  .premium-hero { padding:clamp(3.5rem,5vw,5.5rem); }
+  .premium-title { font-size:clamp(5rem,6vw,6.6rem); }
+}
+@media(max-width:1100px) {
+  .premium-home-main { width:min(calc(100% - 2.5rem),76rem);padding-top:7.8rem; }
+  .premium-hero { grid-template-columns:minmax(0,1fr) minmax(260px,.82fr);gap:1.25rem;padding:2.25rem; }
+  .premium-title { font-size:clamp(3.2rem,6vw,5rem); }
+  .premium-photo-frame img { height:clamp(320px,40vw,410px); }
+  .premium-floating-note { right:-.35rem; }
+}
+@media(max-width:820px) and (min-width:701px) {
+  .premium-home-main { width:calc(100% - 2rem);padding-top:7.2rem; }
+  .premium-hero { grid-template-columns:minmax(0,1fr) minmax(220px,.72fr);gap:1rem;padding:1.7rem;min-height:610px; }
+  .premium-title { font-size:clamp(2.8rem,6vw,4rem); }
+  .premium-role { font-size:1.1rem; }
+  .premium-description { font-size:.9rem;line-height:1.7; }
+  .premium-hero-visual { min-height:360px; }
+  .premium-photo-frame { padding:8px; }
+  .premium-photo-frame img { height:320px; }
+  .premium-floating-note { right:-.25rem;bottom:6%;font-size:.65rem; }
+  .premium-orbit-one { width:350px;height:350px; }
+  .premium-orbit-two { width:410px;height:410px; }
+}
+@media(max-width:700px) {
+  .premium-home-main { width:100%;padding:6.8rem 1rem 2rem; }
+  .premium-hero { display:none; }
+  .premium-mobile-hero { display:flex; }
+  .premium-mobile-hero .premium-title { font-size:clamp(2.65rem,11vw,4rem); }
+  .premium-mobile-photo-wrap { width:min(68%,245px); }
+}
+@media(max-width:420px) {
+  .premium-home-main { padding:6.2rem .7rem 1.5rem; }
+  .premium-mobile-hero { padding:1.15rem .95rem 1.25rem;border-radius:1.25rem; }
+  .premium-mobile-photo-wrap { width:min(72%,220px);margin-bottom:1.35rem; }
+  .premium-mobile-hero .premium-title { font-size:clamp(2.35rem,10.8vw,3.1rem);letter-spacing:-.065em; }
+  .premium-mobile-hero .premium-role { font-size:1.02rem; }
+  .premium-mobile-hero .premium-description { font-size:.88rem;line-height:1.7; }
+  .premium-mobile-hero .premium-actions { flex-direction:column; }
+  .premium-mobile-hero .premium-button { width:100%;flex:auto; }
+  .premium-mobile-hero .premium-social-links { gap:.7rem .9rem; }
+}
+@media(max-width:340px) {
+  .premium-eyebrow { font-size:.59rem;letter-spacing:.08em;padding:.48rem .65rem; }
+  .premium-mobile-hero .premium-title { font-size:2.2rem; }
+  .premium-mobile-hero .premium-social-links a { font-size:.7rem; }
+}
+@media(hover:none) {
+  .premium-photo-frame:hover,.premium-button:hover { transform:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto !important; }
+  *,*::before,*::after { animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important; }
+}
