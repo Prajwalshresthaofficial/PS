@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f5f7fb">
+  <meta name="theme-color" content="#0a0d13">
   <meta name="title" content="Prajwal Shrestha | Finance, Technology & Ideas">
   <meta name="description" content="The personal portfolio of Prajwal Shrestha — CA aspirant, finance enthusiast and digital creator sharing practical tools, learning resources and ideas.">
   <meta name="keywords" content="Prajwal Shrestha, finance, CA aspirant, Nepal, finance tools, technology, learning, personal portfolio">
@@ -17,11 +17,21 @@
   <meta property="og:description" content="Practical finance tools, learning resources and ideas from Prajwal Shrestha.">
   <meta property="og:image" content="https://prajwalshrestha2.com.np/picture.jpg">
   <title>Prajwal Shrestha — Finance, Technology & Ideas</title>
+  <meta name="color-scheme" content="dark">
+  <meta property="og:site_name" content="Prajwal Shrestha">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Prajwal Shrestha | Finance, Technology & Ideas">
+  <meta name="twitter:description" content="Practical finance tools, learning resources and ideas from Prajwal Shrestha.">
+  <meta name="twitter:image" content="https://prajwalshrestha2.com.np/picture.jpg">
+  <link rel="preload" as="image" href="/picture.jpg" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="/home-redesign.css?v=20261213-v1">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/home-redesign.css?v=20261213-v2">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Prajwal Shrestha","url":"https://prajwalshrestha2.com.np/","image":"https://prajwalshrestha2.com.np/picture.jpg","description":"CA aspirant and digital creator interested in finance, technology and learning.","sameAs":["https://linkedin.com/in/prajwalshresthaaa","https://youtube.com/@Prajwalshresthaa","https://github.com/Prajwalshresthaofficial","https://facebook.com/prajwal.shrestha.dhoju"]}</script>
 </head>
-<body>
+<body id="top">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <header class="site-header">
     <nav class="nav-shell" aria-label="Main navigation">
       <a class="brand" href="/" aria-label="Prajwal Shrestha home"><span class="brand-mark">PS</span><span>PRAJWAL.</span></a>
@@ -157,6 +167,22 @@
           }
         });
       }
+      const progress=document.getElementById('scrollProgress');
+      const updateProgress=function(){
+        if(!progress)return;
+        const max=document.documentElement.scrollHeight-window.innerHeight;
+        progress.style.transform='scaleX('+(max>0?window.scrollY/max:0)+')';
+      };
+      window.addEventListener('scroll',updateProgress,{passive:true});
+      updateProgress();
+      document.addEventListener('keydown',function(event){
+        if(event.key==='Escape'&&links&&toggle){
+          links.classList.remove('open');
+          toggle.setAttribute('aria-expanded','false');
+          toggle.setAttribute('aria-label','Open navigation');
+          toggle.focus();
+        }
+      });
       const year=document.getElementById('year');
       if(year)year.textContent=new Date().getFullYear();
       const items=document.querySelectorAll('.reveal');
