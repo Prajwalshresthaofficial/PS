@@ -46,3 +46,32 @@ footer{color:inherit}
  input,select,textarea{font-size:16px!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+
+/* Exact shared header matching the homepage reference */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+.site-header{position:fixed!important;z-index:1100!important;top:18px!important;left:0!important;right:0!important;pointer-events:none!important;width:100%!important;max-width:none!important;transform:none!important}
+.nav-shell{pointer-events:auto!important;width:min(1160px,calc(100% - 40px))!important;height:72px!important;min-height:72px!important;margin:0 auto!important;padding:0 22px 0 26px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px!important;border:1px solid rgba(215,225,240,.9)!important;border-radius:18px!important;background:rgba(255,255,255,.92)!important;color:#101b31!important;box-shadow:0 12px 36px rgba(18,38,75,.08)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important}
+.nav-shell .brand{display:inline-flex!important;align-items:center!important;gap:10px!important;flex:0 0 auto!important;color:#101b31!important;text-decoration:none!important;font:800 20px 'Manrope',sans-serif!important;letter-spacing:-.08em!important}
+.nav-shell .brand-mark{width:34px!important;height:34px!important;display:grid!important;place-items:center!important;border-radius:11px!important;background:#2458e6!important;color:#fff!important;font-size:13px!important;letter-spacing:-.05em!important;box-shadow:0 7px 16px #2458e640!important}
+.nav-shell .nav-links{display:flex!important;align-items:center!important;gap:32px!important;position:static!important;width:auto!important;height:auto!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.nav-shell .nav-links a{display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0!important;color:#53627b!important;background:transparent!important;border:0!important;text-decoration:none!important;font:700 13px 'DM Sans',sans-serif!important;white-space:nowrap!important;transition:color .2s ease,background .2s ease!important}
+.nav-shell .nav-links a:hover,.nav-shell .nav-links a[aria-current=page]{color:#2458e6!important}
+.nav-shell .nav-links a.nav-cta{padding:12px 18px!important;border-radius:12px!important;background:#101b31!important;color:#fff!important}
+.nav-shell .nav-links a.nav-cta:hover{background:#2458e6!important;color:#fff!important}
+.nav-shell .menu-toggle{display:none!important;width:42px!important;height:42px!important;border:1px solid #e2e8f2!important;border-radius:12px!important;background:#fff!important;color:#101b31!important;cursor:pointer!important}
+.nav-shell .menu-toggle span{display:block!important;width:17px!important;height:2px!important;margin:4px auto!important;background:currentColor!important;border-radius:3px!important}
+body{background:#f5f7fb!important;color:#101b31!important;font-family:'DM Sans',sans-serif!important}
+body>main,body main{padding-top:116px!important}
+body main[class*="pt-"],body main.pt-40{padding-top:116px!important}
+@media(max-width:760px){
+ .site-header{top:10px!important}
+ .nav-shell{width:calc(100% - 20px)!important;height:62px!important;min-height:62px!important;padding:0 12px 0 16px!important;border-radius:15px!important}
+ .nav-shell .menu-toggle{display:block!important}
+ .nav-shell .nav-links{display:none!important;position:absolute!important;top:72px!important;left:10px!important;right:10px!important;width:auto!important;padding:16px!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;border:1px solid #e2e8f2!important;border-radius:17px!important;background:#fff!important;box-shadow:0 20px 50px #102b6025!important}
+ .nav-shell .nav-links:not(.hidden){display:flex!important}
+ .nav-shell .nav-links a{justify-content:flex-start!important;padding:13px 12px!important;border-radius:10px!important}
+ .nav-shell .nav-links a.nav-cta{justify-content:center!important;margin-top:4px!important}
+ body>main,body main{padding-top:94px!important}
+ body main[class*="pt-"],body main.pt-40{padding-top:94px!important}
+}
