@@ -116,24 +116,7 @@
     </div>
 
 
-    <nav class="fixed top-4 left-1/2 z-50 glass-card rounded-[2rem] border border-slate-800 px-4 py-3 max-w-6xl w-[95%] -translate-x-1/2 transform">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-           <span class="text-xl font-bold text-blue-400 logo-font"><a href="/">PR.</a></span>
-            <button type="button" id="navToggle" class="md:hidden rounded-lg p-2 text-slate-300 hover:text-blue-400 focus:outline-none" aria-label="Toggle navigation">
-                <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
-                </svg>
-            </button>
-            <div id="navMenu" class="hidden absolute left-4 right-4 top-20 rounded-2xl border border-slate-800 bg-slate-950/95 p-4 shadow-xl md:static md:flex md:bg-transparent md:border-0 md:p-0 md:shadow-none">
-                <div class="flex flex-col gap-4 md:flex-row md:gap-8">
-                    <a href="/" class="nav-link">Home</a>
-                    <a href="/about/" class="nav-link">About</a>
-                    <a href="/tools/" class="nav-link">Tools</a>
-                    <a href="/contact/" class="nav-link">Contact</a>
-                </div>
-            </div>
-        </div>
-    </nav>
+    <header class="site-header"><nav class="nav-shell" aria-label="Main navigation"><a class="brand" href="/" aria-label="Prajwal Shrestha home"><span class="brand-mark">PS</span><span>PRAJWAL.</span></a><button class="menu-toggle" id="navToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button><div class="nav-links hidden" id="navMenu"><a href="/">Home</a><a href="/about/">About</a><a href="/tools/">Tools</a><a href="/blogs/">Journal</a><a class="nav-cta" href="/contact/">Let's connect ↗</a></div></nav></header>
 
     <section class="pt-32 pb-16 max-w-6xl mx-auto px-6">
         <div class="grid lg:grid-cols-3 gap-8 items-start">
