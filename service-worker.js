@@ -1,4 +1,4 @@
-const CACHE_NAME = 'prajwal-portfolio-v1';
+const CACHE_NAME = 'prajwal-portfolio-v2';
 const OFFLINE_PAGE = '/offline.html';
 
 // Assets to cache on install
@@ -24,6 +24,7 @@ const STATIC_ASSETS = [
   '/blogs/time-management/index.html',
   '/style.css',
   '/script.js',
+  '/chat-assistant.js',
   '/about/style.css',
   '/blogs/style.css',
   '/contact/style.css',
