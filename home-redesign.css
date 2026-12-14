@@ -293,3 +293,57 @@ a:focus-visible,button:focus-visible{outline:2px solid #e7ca8b;outline-offset:4p
 @media(prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none}
 }
+
+
+/* HOMEPAGE MOBILE NAV — explicit full-width dropdown positioning */
+@media (max-width:760px){
+  .site-header{z-index:1100!important;width:100%!important}
+  .nav-shell{position:relative!important;overflow:visible!important}
+  .nav-shell>.nav-links,
+  .nav-shell>#navLinks{
+    position:absolute!important;
+    top:calc(100% + 10px)!important;
+    left:10px!important;
+    right:10px!important;
+    width:calc(100% - 20px)!important;
+    min-width:0!important;
+    max-width:none!important;
+    height:auto!important;
+    max-height:calc(100svh - 100px)!important;
+    overflow-y:auto!important;
+    box-sizing:border-box!important;
+    display:none!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    gap:5px!important;
+    margin:0!important;
+    padding:14px!important;
+    border:1px solid rgba(214,179,106,.28)!important;
+    border-radius:16px!important;
+    background:rgba(15,21,30,.99)!important;
+    box-shadow:0 20px 50px rgba(0,0,0,.48)!important;
+    z-index:1200!important;
+  }
+  .nav-shell>.nav-links.open,
+  .nav-shell>#navLinks.open{display:flex!important}
+  .nav-shell>.nav-links>a,
+  .nav-shell>#navLinks>a{
+    display:flex!important;
+    width:100%!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+    justify-content:flex-start!important;
+    padding:13px 12px!important;
+    border-radius:10px!important;
+    color:#e8e3d8!important;
+    white-space:normal!important;
+  }
+  .nav-shell>.nav-links>a.nav-cta,
+  .nav-shell>#navLinks>a.nav-cta{
+    justify-content:center!important;
+    margin:4px 0 0!important;
+    background:#d6b36a!important;
+    color:#11151c!important;
+  }
+}
