@@ -1,4 +1,4 @@
-/* PS AI Assistant — Gemini-powered chat. The API key stays on the Cloudflare Worker. */
+/* PS Assistant — Gemini-powered chat. The API key stays on the Cloudflare Worker. */
 (function () {
   "use strict";
   if (window.__psAssistantLoaded) return;
@@ -39,15 +39,15 @@
   document.head.appendChild(style);
   const launcher = document.createElement("button");
   launcher.id = "ps-chat-launcher"; launcher.type = "button";
-  launcher.setAttribute("aria-label", "Open PS AI Assistant");
+  launcher.setAttribute("aria-label", "Open PS Assistant");
   launcher.setAttribute("aria-expanded", "false");
   launcher.innerHTML = '<span class="ps-bot-icon" aria-hidden="true">✦</span><span>Ask PS Assistant</span>';
   const panel = document.createElement("section");
   panel.id = "ps-chat-panel"; panel.setAttribute("role", "dialog");
-  panel.setAttribute("aria-label", "PS AI Assistant"); panel.setAttribute("aria-modal", "false");
+  panel.setAttribute("aria-label", "PS Assistant"); panel.setAttribute("aria-modal", "false");
   panel.innerHTML = `
     <header class="ps-chat-head"><div class="ps-chat-avatar" aria-hidden="true">PS</div>
-      <div class="ps-chat-heading"><strong>PS AI Assistant</strong><small><span class="ps-chat-dot"></span> Quick answers · Fixed FAQs</small></div>
+      <div class="ps-chat-heading"><strong>PS Assistant</strong><small><span class="ps-chat-dot"></span> Quick answers · Fixed FAQs</small></div>
       <button class="ps-chat-close" type="button" aria-label="Close chat">×</button></header>
     <div class="ps-chat-messages" aria-live="polite" aria-relevant="additions"></div>
     <div class="ps-chat-suggestions">
@@ -88,7 +88,7 @@
   });
   function openChat() {
     panel.classList.add("ps-open"); launcher.setAttribute("aria-expanded", "true");
-    if (!messagesEl.childElementCount) addMessage("Hi! 👋 I'm PS AI Assistant. Ask me about Prajwal, finance concepts, CA preparation, website tools, articles or anything else you'd like to explore.", false);
+    if (!messagesEl.childElementCount) addMessage("Hi! Welcome to PS Assistant. Choose a fixed question below.", false);
   }
   function closeChat() {
     panel.classList.remove("ps-open"); launcher.setAttribute("aria-expanded", "false"); launcher.focus();
