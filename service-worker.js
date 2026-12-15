@@ -1,4 +1,4 @@
-const CACHE_NAME = 'prajwal-portfolio-v4';
+const CACHE_NAME = 'prajwal-portfolio-v5';
 const OFFLINE_PAGE = '/offline.html';
 
 // Assets to cache on install
@@ -82,6 +82,11 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
+
+  // The Cache API only supports GET requests. Let chatbot/API requests go directly to the network.
+  if (request.method !== 'GET' || url.pathname.startsWith('/api/')) {
+    return;
+  }
 
   // Skip external APIs and tracking
   if (url.origin !== location.origin) {
