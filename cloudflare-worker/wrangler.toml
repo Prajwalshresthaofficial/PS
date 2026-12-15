@@ -1,0 +1,10 @@
+name = "ps-ai-assistant"
+main = "index.js"
+compatibility_date = "2026-12-15"
+workers_dev = false
+
+# Handles /api/chat on the existing website domain.
+# The domain must be active on Cloudflare and its DNS record must be proxied.
+routes = [
+  { pattern = "prajwalshrestha2.com.np/api/*", zone_name = "prajwalshrestha2.com.np" }
+]
