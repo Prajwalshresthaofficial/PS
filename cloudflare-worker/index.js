@@ -94,7 +94,13 @@ export default {
       const result = await upstream.json().catch(function () { return {}; });
       if (!upstream.ok) {
         if (upstream.status === 429) return json({ error: "The free AI request limit has been reached. Please try again later." }, 429, origin);
-        console.error("Gemini API request failed:", upstream.status, result.error && result.error.status);
+        console.error("Gemini API request failed:", JSON.stringify({
+          httpStatus: upstream.status,
+          apiCode: result.error && result.error.code,
+          apiStatus: result.error && result.error.status,
+          apiMessage: result.error && result.error.message,
+          model: MODEL
+        }));
         return json({ error: "The AI service could not complete that request. Please try again shortly." }, 502, origin);
       }
       const parts = result.candidates && result.candidates[0] && result.candidates[0].content && result.candidates[0].content.parts || [];
