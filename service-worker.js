@@ -1,4 +1,4 @@
-const CACHE_NAME = 'prajwal-portfolio-v3';
+const CACHE_NAME = 'prajwal-portfolio-v4';
 const OFFLINE_PAGE = '/offline.html';
 
 // Assets to cache on install
