@@ -4,7 +4,7 @@
   if (window.__psAssistantLoaded) return;
   window.__psAssistantLoaded = true;
   const style = document.createElement("style");
-  style.textContent = \`
+  style.textContent = `
     #ps-chat-launcher{position:fixed;right:24px;bottom:24px;z-index:9998;display:flex;align-items:center;gap:11px;border:1px solid rgba(147,197,253,.38);border-radius:999px;padding:10px 17px 10px 11px;background:linear-gradient(135deg,#2563eb,#087eae);color:#fff;font:700 14px/1.2 Inter,system-ui,sans-serif;box-shadow:0 14px 40px rgba(2,8,23,.42),0 0 28px rgba(37,99,235,.24);cursor:pointer;transition:transform .2s,box-shadow .2s}
     #ps-chat-launcher:hover{transform:translateY(-3px);box-shadow:0 18px 48px rgba(2,8,23,.5),0 0 34px rgba(37,99,235,.35)}
     #ps-chat-launcher .ps-bot-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.16);font-size:18px}
@@ -35,7 +35,7 @@
     @keyframes psTyping{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
     @media(max-width:520px){#ps-chat-launcher{right:14px;bottom:15px;padding:9px 13px 9px 9px}#ps-chat-panel{right:10px;bottom:76px;width:calc(100vw - 20px);height:min(650px,calc(100dvh - 95px));border-radius:19px}}
     @media(prefers-reduced-motion:reduce){#ps-chat-panel.ps-open{animation:none}#ps-chat-launcher{transition:none}.ps-chat-typing i{animation:none}}
-  \`;
+  `;
   document.head.appendChild(style);
   const launcher = document.createElement("button");
   launcher.id = "ps-chat-launcher"; launcher.type = "button";
@@ -45,7 +45,7 @@
   const panel = document.createElement("section");
   panel.id = "ps-chat-panel"; panel.setAttribute("role", "dialog");
   panel.setAttribute("aria-label", "PS AI Assistant"); panel.setAttribute("aria-modal", "false");
-  panel.innerHTML = \`
+  panel.innerHTML = `
     <header class="ps-chat-head"><div class="ps-chat-avatar" aria-hidden="true">PS</div>
       <div class="ps-chat-heading"><strong>PS AI Assistant</strong><small><span class="ps-chat-dot"></span> Powered by Gemini AI</small></div>
       <button class="ps-chat-close" type="button" aria-label="Close chat">×</button></header>
@@ -56,7 +56,7 @@
       <button type="button" data-question="How can I prepare for CA exams effectively?">CA study tips</button></div>
     <form class="ps-chat-form"><input class="ps-chat-input" type="text" maxlength="1200" placeholder="Ask me anything..." autocomplete="off" aria-label="Type your question">
       <button class="ps-chat-send" type="submit" aria-label="Send message">➤</button></form>
-    <div class="ps-chat-foot">AI can make mistakes · Avoid sharing sensitive personal information</div>\`;
+    <div class="ps-chat-foot">AI can make mistakes · Avoid sharing sensitive personal information</div>`;
   document.body.append(launcher, panel);
   const messagesEl = panel.querySelector(".ps-chat-messages");
   const form = panel.querySelector(".ps-chat-form");
