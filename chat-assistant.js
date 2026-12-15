@@ -47,16 +47,16 @@
   panel.setAttribute("aria-label", "PS AI Assistant"); panel.setAttribute("aria-modal", "false");
   panel.innerHTML = `
     <header class="ps-chat-head"><div class="ps-chat-avatar" aria-hidden="true">PS</div>
-      <div class="ps-chat-heading"><strong>PS AI Assistant</strong><small><span class="ps-chat-dot"></span> Powered by Gemini AI</small></div>
+      <div class="ps-chat-heading"><strong>PS AI Assistant</strong><small><span class="ps-chat-dot"></span> Quick answers · Fixed FAQs</small></div>
       <button class="ps-chat-close" type="button" aria-label="Close chat">×</button></header>
     <div class="ps-chat-messages" aria-live="polite" aria-relevant="additions"></div>
     <div class="ps-chat-suggestions">
-      <button type="button" data-question="What finance tools are available on this website?">Explore tools</button>
-      <button type="button" data-question="Tell me about Prajwal Shrestha.">About Prajwal</button>
-      <button type="button" data-question="How can I prepare for CA exams effectively?">CA study tips</button></div>
-    <form class="ps-chat-form"><input class="ps-chat-input" type="text" maxlength="1200" placeholder="Ask me anything..." autocomplete="off" aria-label="Type your question">
+      <button type="button" data-question="tools">Website tools</button>
+      <button type="button" data-question="about">About Prajwal</button>
+      <button type="button" data-question="ca">CA study tips</button></div>
+    <form class="ps-chat-form"><input class="ps-chat-input" type="text" maxlength="1200" placeholder="Choose a question above" autocomplete="off" aria-label="Type your question">
       <button class="ps-chat-send" type="submit" aria-label="Send message">➤</button></form>
-    <div class="ps-chat-foot">AI can make mistakes · Avoid sharing sensitive personal information</div>`;
+    <div class="ps-chat-foot">Choose a fixed question above. No AI service is connected.</div>`;
   document.body.append(launcher, panel);
   const messagesEl = panel.querySelector(".ps-chat-messages");
   const form = panel.querySelector(".ps-chat-form");
@@ -89,34 +89,20 @@
     busy = value; send.disabled = value; input.disabled = value;
     send.textContent = value ? "…" : "➤";
   }
-  async function ask(question) {
-    const clean = question.trim();
-    if (!clean || busy) return;
-    addMessage(clean, true); input.value = ""; setBusy(true);
-    const typing = addTyping();
-    const nextHistory = history.concat([{ role: "user", content: clean }]).slice(-12);
-    try {
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: nextHistory })
-      });
-      const data = await response.json().catch(function () { return {}; });
-      if (!response.ok) {
-        if (response.status === 429) throw new Error("The free AI request limit has been reached for now. Please wait a little and try again.");
-        if (response.status === 503) throw new Error("The AI assistant is not configured yet. Please try again later.");
-        throw new Error(data.error || "I couldn't reach the AI service. Please try again.");
-      }
-      if (!data.reply) throw new Error("The AI returned an empty response. Please try again.");
-      history.push({ role: "user", content: clean }, { role: "model", content: data.reply });
-      while (history.length > 12) history.shift();
-      typing.remove(); addMessage(data.reply, false);
-    } catch (error) {
-      typing.remove(); addMessage(error.message || "Something went wrong. Please try again.", false);
-    } finally {
-      setBusy(false); input.focus();
-    }
-  }
+  const answers = {
+    about: "Prajwal Shrestha profile and background are presented on this website. Visit the About section to learn more.",
+    tools: "Explore the Tools section of this website to find the available finance and utility tools.",
+    ca: "For CA preparation, follow a consistent timetable, understand concepts, practise past questions, revise regularly and take timed mock tests.",
+    contact: "Use the contact or social media links provided on this website to get in touch."
+  };
+  panel.querySelectorAll("[data-question]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      const key = button.getAttribute("data-question");
+      if (!answers[key]) return;
+      addMessage(button.textContent, true);
+      addMessage(answers[key], false);
+    });
+  });
   function openChat() {
     panel.classList.add("ps-open"); launcher.setAttribute("aria-expanded", "true"); input.focus();
     if (!messagesEl.childElementCount) addMessage("Hi! 👋 I'm PS AI Assistant. Ask me about Prajwal, finance concepts, CA preparation, website tools, articles or anything else you'd like to explore.", false);
