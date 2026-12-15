@@ -53,18 +53,13 @@
     <div class="ps-chat-suggestions">
       <button type="button" data-question="tools">Website tools</button>
       <button type="button" data-question="about">About Prajwal</button>
-      <button type="button" data-question="ca">CA study tips</button></div>
-    <form class="ps-chat-form"><input class="ps-chat-input" type="text" maxlength="1200" placeholder="Choose a question above" autocomplete="off" aria-label="Type your question">
-      <button class="ps-chat-send" type="submit" aria-label="Send message">➤</button></form>
+      <button type="button" data-question="ca">CA study tips</button>
+      <button type="button" data-question="contact">Contact</button></div>
+    
     <div class="ps-chat-foot">Choose a fixed question above. No AI service is connected.</div>`;
   document.body.append(launcher, panel);
   const messagesEl = panel.querySelector(".ps-chat-messages");
-  const form = panel.querySelector(".ps-chat-form");
-  const input = panel.querySelector(".ps-chat-input");
-  const send = panel.querySelector(".ps-chat-send");
   const close = panel.querySelector(".ps-chat-close");
-  const history = [];
-  let busy = false;
 
   function addMessage(text, isUser) {
     const row = document.createElement("div");
@@ -76,18 +71,6 @@
     messagesEl.appendChild(row);
     messagesEl.scrollTop = messagesEl.scrollHeight;
     return row;
-  }
-  function addTyping() {
-    const row = document.createElement("div");
-    row.className = "ps-chat-row";
-    row.innerHTML = '<div class="ps-chat-bubble ps-chat-typing" aria-label="Assistant is typing"><i></i><i></i><i></i></div>';
-    messagesEl.appendChild(row);
-    messagesEl.scrollTop = messagesEl.scrollHeight;
-    return row;
-  }
-  function setBusy(value) {
-    busy = value; send.disabled = value; input.disabled = value;
-    send.textContent = value ? "…" : "➤";
   }
   const answers = {
     about: "Prajwal Shrestha profile and background are presented on this website. Visit the About section to learn more.",
@@ -104,7 +87,7 @@
     });
   });
   function openChat() {
-    panel.classList.add("ps-open"); launcher.setAttribute("aria-expanded", "true"); input.focus();
+    panel.classList.add("ps-open"); launcher.setAttribute("aria-expanded", "true");
     if (!messagesEl.childElementCount) addMessage("Hi! 👋 I'm PS AI Assistant. Ask me about Prajwal, finance concepts, CA preparation, website tools, articles or anything else you'd like to explore.", false);
   }
   function closeChat() {
@@ -114,11 +97,7 @@
     if (panel.classList.contains("ps-open")) closeChat(); else openChat();
   });
   close.addEventListener("click", closeChat);
-  form.addEventListener("submit", function (event) { event.preventDefault(); ask(input.value); });
-  panel.querySelectorAll("[data-question]").forEach(function (button) {
-    button.addEventListener("click", function () { ask(button.getAttribute("data-question")); });
-  });
-  document.addEventListener("keydown", function (event) {
+    document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && panel.classList.contains("ps-open")) closeChat();
   });
 })();
